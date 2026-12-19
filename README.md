@@ -1,362 +1,204 @@
 # 🛡️ GuardAI
 
-> Seu mentor de cibersegurança responsável e tecnologia, com apoio à aprendizagem na [DIO](https://dio.me).
+GuardAI é um projeto de configuração de agente de IA para apoiar aprendizagem em tecnologia e cibersegurança. Ele não é um serviço hospedado nem uma aplicação de linha de comando: o conteúdo deste repositório define o comportamento de um agente quando carregado por um harness compatível.
 
-O **GuardAI** ajuda você a aprender e agir em cibersegurança com responsabilidade: modelar ameaças, avaliar ambientes autorizados, analisar evidências e fortalecer sistemas. As skills de aprendizagem da DIO também continuam disponíveis para apoiar seus estudos, desafios e carreira.
+O agente combina:
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+- mentoria técnica em português do Brasil;
+- fundamentos e práticas de cibersegurança;
+- guias operacionais para tarefas específicas, chamados de **skills**;
+- conhecimento organizado por domínio em arquivos Markdown;
+- apoio a estudos, desafios e portfólios da DIO.
 
----
+## Como o projeto funciona
 
-## ✨ Três palavras para começar
+O GuardAI usa arquivos como contexto e instruções em vez de um pacote de código executável.
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o GuardAI funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+```text
+AGENTS.md
+├── identidade e regras gerais
+├── registro das skills disponíveis
+└── referências ao conhecimento do agente
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+agent/
+├── persona.md
+└── knowledge/
+    └── bases técnicas por área
 
----
-
-## 🚀 Comece em 3 passos
-
-### 1️⃣ Instale um harness
-
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
-
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
-
-### 2️⃣ Baixe o GuardAI e abra no harness
-
-Baixe este repositório do jeito mais simples para você:
-
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
-
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o GuardAI, seu mentor de cibersegurança e tecnologia.
-
-### 3️⃣ Converse
-
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
-
----
-
-## 🧩 As skills do agente
-
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/learning/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/learning/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/learning/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/learning/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/learning/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/learning/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
-| [Análise de vulnerabilidades](skills/offensive-security/vulnerability-analysis/SKILL.md) | Analisa achados em código, dependências e configuração e orienta correção e reteste local | "Me ajuda a entender e corrigir este alerta do Semgrep no meu código?" |
-| [Mentoria de pentesting](skills/offensive-security/pentest-mentorship/SKILL.md) | Ensina metodologia, escopo e condução responsável de pentests em laboratório ou escopo autorizado | "Quero aprender a planejar um pentest seguro no meu laboratório local." |
-| [Modelagem de ameaças](skills/security-fundamentals/threat-modeling/SKILL.md) | Identifica e prioriza ameaças durante o desenho ou mudança de um sistema | "Quero modelar ameaças para esta nova API." |
-| [Engenharia reversa](skills/security-research/reverse-engineering/SKILL.md) | Ajuda a entender software próprio ou autorizado para aprendizado, compatibilidade e análise defensiva | "Como começo a analisar este binário que eu compilei?" |
-| [OSINT](skills/security-research/osint/SKILL.md) | Pesquisa e avalia fontes públicas para contexto defensivo, com validação e proteção de dados | "Quero verificar informações públicas sobre a segurança da minha organização." |
-| [Análise de SOC](skills/defensive-security/soc-analysis/SKILL.md) | Ajuda a entender alertas e logs autorizados e a melhorar detecções defensivas | "Me ajuda a analisar este alerta com os logs sanitizados?" |
-| [Resposta a incidentes](skills/defensive-security/incident-response/SKILL.md) | Organiza triagem, preservação de evidências, contenção aprovada e recuperação | "Suspeito de um incidente; me ajuda a organizar os próximos passos?" |
-| [Forense digital](skills/security-research/digital-forensics/SKILL.md) | Orienta preservação, aquisição autorizada e análise documentada de evidências digitais | "Preciso planejar a análise forense autorizada desta imagem de disco." |
-| [Avaliação de rede e infraestrutura](skills/infrastructure-security/network-infrastructure-assessment/SKILL.md) | Revisa exposição, segmentação e configurações em ativos próprios ou autorizados | "Me ajude a revisar a segmentação deste laboratório de rede." |
-| [Avaliação de segurança wireless](skills/infrastructure-security/wireless-security-assessment/SKILL.md) | Revisa configuração Wi-Fi, autenticação, segmentação e monitoramento em redes autorizadas | "Quero revisar a configuração do Wi-Fi do meu laboratório." |
-| [Avaliação de segurança em cloud](skills/infrastructure-security/cloud-security-assessment/SKILL.md) | Orienta revisão de IAM, rede, armazenamento, containers e CI/CD em cloud | "Quero revisar a configuração cloud deste projeto sem alterar recursos." |
-| [Avaliação de web e APIs](skills/offensive-security/web-api-pentest/SKILL.md) | Avalia tecnicamente controles e fluxos web/API com escopo autorizado e dados de teste | "Quero avaliar os controles de autorização desta API de laboratório." |
-| [Avaliação de segurança mobile](skills/offensive-security/mobile-app-pentest/SKILL.md) | Revisa armazenamento, permissões e comunicação de apps próprios em laboratório | "Me ajude a avaliar meu app Android no emulador." |
-| [Emulação Purple Team](skills/defensive-security/purple-team-emulation/SKILL.md) | Planeja simulações defensivas para validar telemetria e detecções | "Quero testar uma detecção com um cenário sintético aprovado." |
-| [Segurança de bancos de dados](skills/infrastructure-security/database-security-assessment/SKILL.md) | Revisa acesso, proteção de dados, auditoria e configuração de bancos próprios/autorizados | "Quero revisar a segurança deste banco sem acessar dados reais." |
-
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
-
----
-
-## 📝 Modelos de prompt
-
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
+skills/
+└── <categoria>/<skill>/
+    └── SKILL.md
 ```
 
-**🔓 Destravar desafio**
+O fluxo esperado é:
 
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
+1. O harness lê `AGENTS.md` ao abrir a pasta do projeto.
+2. O agente conhece sua persona, princípios e limites.
+3. A necessidade do usuário é associada a uma skill e aos arquivos de conhecimento correspondentes.
+4. O agente conduz a tarefa conforme o processo da skill e pede aprovação antes de ações com efeito externo ou alterações no ambiente.
 
-**💡 Explicar conceito**
+## Skills técnicas
 
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
+### Avaliações e pentest
 
-**🧭 Caminho AI Builder**
+| Skill | Responsabilidade |
+|-------|------------------|
+| [Análise de vulnerabilidades](skills/offensive-security/vulnerability-analysis/SKILL.md) | Triagem de achados em código, dependências ou configuração; causa raiz, remediação e reteste local. |
+| [Mentoria de pentesting](skills/offensive-security/pentest-mentorship/SKILL.md) | Planejamento de escopo, regras de engajamento, execução responsável e relatório de laboratório autorizado. |
+| [Avaliação de web e APIs](skills/offensive-security/web-api-pentest/SKILL.md) | Revisão de autenticação, autorização por objeto, sessões, entradas, erros e exposição de dados. |
+| [Avaliação de segurança mobile](skills/offensive-security/mobile-app-pentest/SKILL.md) | Revisão de armazenamento local, permissões, comunicação e API em apps Android/iOS em laboratório. |
 
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
+### Segurança defensiva
 
-**🛡️ Análise de vulnerabilidades**
+| Skill | Responsabilidade |
+|-------|------------------|
+| [Análise de SOC](skills/defensive-security/soc-analysis/SKILL.md) | Interpretação de alertas e logs, separação entre fatos e hipóteses e melhoria de detecções. |
+| [Resposta a incidentes](skills/defensive-security/incident-response/SKILL.md) | Triagem inicial, preservação de evidências, contenção aprovada, recuperação e revisão pós-incidente. |
+| [Emulação Purple Team](skills/defensive-security/purple-team-emulation/SKILL.md) | Planejamento de cenários sintéticos para validar telemetria, alertas e fluxos defensivos. |
 
-```
-Quero analisar uma vulnerabilidade específica no meu projeto.
-- Código/configuração ou alerta: [trecho, arquivo ou descrição sanitizada]
-- Componente e versão: [contexto relevante]
-- Objetivo: [confirmar o achado, entender a causa, corrigir ou validar]
-- Meu nível: [iniciante, intermediário, avançado]
-Analise primeiro os materiais locais e explique cada comando; não teste alvos externos.
-```
+### Infraestrutura e fundamentos
 
-**🧪 Mentoria de pentesting**
+| Skill | Responsabilidade |
+|-------|------------------|
+| [Modelagem de ameaças](skills/security-fundamentals/threat-modeling/SKILL.md) | Identificação de ativos, fronteiras de confiança, ameaças, riscos e controles durante o desenho de sistemas. |
+| [Avaliação de rede e infraestrutura](skills/infrastructure-security/network-infrastructure-assessment/SKILL.md) | Revisão documental de exposição, segmentação, serviços e configuração de ativos autorizados. |
+| [Avaliação wireless](skills/infrastructure-security/wireless-security-assessment/SKILL.md) | Revisão de autenticação, configuração, segmentação e monitoramento de redes Wi-Fi autorizadas. |
+| [Avaliação de segurança em cloud](skills/infrastructure-security/cloud-security-assessment/SKILL.md) | Revisão de IAM, rede, armazenamento, containers e CI/CD em ambientes cloud autorizados. |
+| [Segurança de bancos de dados](skills/infrastructure-security/database-security-assessment/SKILL.md) | Revisão de acesso, proteção de dados, backups, auditoria e hardening. |
 
-```
-Quero aprender pentesting de forma guiada.
-- Meu nível: [iniciante, intermediário, avançado]
-- Laboratório ou alvo autorizado: [aplicação local ou escopo documentado]
-- O que quero aprender: [ex: mapear controles, entender um achado, escrever um relatório]
-Comece confirmando o escopo e explique cada etapa antes de qualquer teste ativo.
-```
+### Pesquisa e análise
 
-**🧭 Modelagem de ameaças**
+| Skill | Responsabilidade |
+|-------|------------------|
+| [Engenharia reversa](skills/security-research/reverse-engineering/SKILL.md) | Análise estática e dinâmica autorizada de software, binários e formatos próprios ou de laboratório. |
+| [OSINT](skills/security-research/osint/SKILL.md) | Pesquisa em fontes públicas legítimas, validação de proveniência e proteção de dados. |
+| [Forense digital](skills/security-research/digital-forensics/SKILL.md) | Planejamento de aquisição, integridade, cadeia de custódia e análise de evidências digitais autorizadas. |
 
-```
-Quero modelar ameaças para um sistema ou mudança.
-- Sistema/feature: [descrição ou diagrama sanitizado]
-- Ativos e dados importantes: [o que precisa ser protegido]
-- Usuários, integrações e ambientes: [contexto conhecido]
-- Decisão que quero apoiar: [ex: requisitos, arquitetura ou priorização]
-Ajude a registrar suposições, fronteiras de confiança, cenários e controles sem tratar hipóteses como vulnerabilidades confirmadas.
-```
+### Apoio à aprendizagem
 
-**🔬 Engenharia reversa**
+| Skill | Responsabilidade |
+|-------|------------------|
+| [Plano de estudos](skills/learning/study-plan/SKILL.md) | Organização de objetivos, ordem de estudo, carga horária e metas. |
+| [Destravar desafio](skills/learning/unblock-challenge/SKILL.md) | Orientação por etapas em desafios de código, projeto ou criatividade sem fornecer a solução pronta. |
+| [Explicar conceito](skills/learning/explain-concept/SKILL.md) | Explicação adaptada ao nível da pessoa, com exemplos e analogias. |
+| [Pesquisa na web](skills/learning/web-search/SKILL.md) | Pesquisa de informações verificáveis com fontes, conforme os recursos do harness. |
+| [Revisão de portfólio](skills/learning/portfolio-review/SKILL.md) | Análise técnica de portfólio e GitHub para objetivos de aprendizagem e carreira. |
+| [Caminho AI Builder](skills/learning/ai-builder-path/SKILL.md) | Orientação sobre os próximos passos na Carreira AI Builder da DIO. |
 
-```
-Quero entender como funciona um programa ou arquivo que posso analisar.
-- Artefato e origem: [meu binário, código ou formato de arquivo]
-- Objetivo: [depuração, compatibilidade, aprendizado ou triagem defensiva]
-- Meu nível: [iniciante, intermediário, avançado]
-Comece pela análise estática, explique as hipóteses e confirme comigo antes de executar o artefato.
-```
+## Base de conhecimento
 
-**🌐 OSINT**
+Além das skills, o agente contém documentação técnica em `agent/knowledge/`:
 
-```
-Quero pesquisar informações públicas para uma análise defensiva.
-- Organização/tema: [minha organização ou assunto público, sem dados pessoais]
-- Pergunta: [o que preciso verificar]
-- Período e limites: [escopo e exclusões]
-Use fontes públicas legítimas, registre proveniência e incerteza e não faça investigação de pessoas privadas nem testes ativos.
-```
+- fundamentos de segurança, identidade, acesso e criptografia;
+- metodologia de pentest e regras de escopo;
+- avaliação web, API e mobile;
+- SOC, detecção, resposta a incidentes e Purple Team;
+- cloud, rede, wireless e bancos de dados;
+- engenharia reversa, OSINT e forense digital;
+- plataforma e experiências de aprendizagem da DIO.
 
-**📊 Análise de SOC**
+Cada skill deve referenciar somente o conhecimento necessário à tarefa. Isso mantém o contexto específico e evita misturar responsabilidades entre triagem, avaliação, investigação e remediação.
 
-```
-Quero entender um alerta de segurança.
-- Alerta e logs: [cole somente trechos autorizados e sem dados sensíveis]
-- Ativo e horário: [contexto, incluindo fuso]
-- O que já verifiquei: [passos e resultados]
-Ajude a separar fatos de hipóteses e não execute contenção.
-```
+## Arquivos principais
 
-**🚨 Resposta a incidentes**
+| Arquivo ou diretório | Função |
+|----------------------|--------|
+| `AGENTS.md` | Fonte principal de identidade, responsabilidades, skills e conhecimentos. |
+| `CLAUDE.md` | Ponte do Claude Code para `@AGENTS.md`. |
+| `agent/persona.md` | Tom de voz, princípios e forma de condução. |
+| `agent/knowledge/` | Bases técnicas organizadas por domínio. |
+| `skills/*/*/SKILL.md` | Procedimentos que o agente aplica a tarefas específicas. |
+| `docs/glossary.md` | Termos usados pelo projeto. |
+| `docs/youcom-mcp.md` | Configuração opcional de busca via You.com. |
 
-```
-Preciso organizar a resposta a um possível incidente.
-- O que observei: [resumo sem credenciais, tokens ou dados pessoais]
-- Quando e quais ativos: [horário, fuso e sistemas possivelmente afetados]
-- Responsável/canal interno acionado: [se aplicável]
-Ajude com triagem e preservação; não altere sistemas sem minha autorização e aprovação do responsável.
+## Requisitos
+
+- Um harness compatível com instruções por arquivo, como Claude Code, Codex, OpenCode, Antigravity ou Hermes.
+- O projeto aberto localmente como diretório de trabalho.
+- Opcionalmente, um provedor de busca para a skill de pesquisa na web.
+
+O repositório não requer instalação de dependências, compilação ou servidor local.
+
+## Instalação
+
+```bash
+git clone https://github.com/ambrosiolucas/GuardAI-DIO.git
+cd GuardAI-DIO
 ```
 
-**🔎 Forense digital**
+Abra o diretório resultante no harness. A configuração é carregada a partir de `AGENTS.md`; no Claude Code, o arquivo `CLAUDE.md` encaminha para essa mesma fonte.
 
-```
-Preciso planejar ou revisar uma análise forense digital autorizada.
-- Pergunta investigativa: [o que precisa ser esclarecido]
-- Fonte e proprietário: [dispositivo, conta, imagem ou logs; sem conteúdo sensível]
-- Autoridade e responsável: [aprovação/custodiante]
-- Restrições: [escopo, retenção, privacidade ou processo legal]
-Ajude a preservar integridade e documentar a cadeia de custódia; não adquira nem altere evidências por conta própria.
-```
+Também é possível baixar o repositório como ZIP e abrir a pasta extraída no harness.
 
-**🌐 Avaliação de rede e infraestrutura**
+## Uso
 
-```
-Quero revisar a segurança de uma rede de laboratório minha.
-- Escopo e ativos: [liste somente os ativos autorizados]
-- Objetivo: [segmentação, exposição ou configuração]
-- Restrições: [janela, limites e ações proibidas]
-Comece pela documentação e peça aprovação antes de qualquer teste ativo.
-```
+Descreva o objetivo em linguagem natural. Inclua, quando aplicável:
 
-**📶 Avaliação de segurança wireless**
+- o nível técnico da pessoa;
+- o ativo, arquivo ou alerta em análise;
+- o objetivo da tarefa;
+- o ambiente e o escopo autorizado;
+- dados ou fontes já disponíveis;
+- limites e ações que não devem ser executadas.
 
-```
-Quero revisar a segurança Wi-Fi de um ambiente meu/autorizado.
-- Local e escopo: [SSIDs/APs/controladora e limites físicos autorizados]
-- Objetivo: [autenticação, configuração, segmentação ou monitoramento]
-- Fontes disponíveis: [configuração, inventário ou logs sanitizados]
-Comece por revisão documental e não faça captura, interferência ou teste ativo sem aprovação específica.
+Exemplos:
+
+```text
+Analise este trecho de código sanitizado e me ajude a confirmar
+a causa do alerta, a correção apropriada e um reteste local.
 ```
 
-**☁️ Avaliação de segurança em cloud**
-
-```
-Quero revisar a postura de segurança deste ambiente cloud autorizado.
-- Provedor e ambiente: [contexto, sem enviar credenciais]
-- Objetivo: [IAM, rede, storage, containers ou CI/CD]
-- Escopo: [conta/projeto e exclusões]
-Prefira leitura de configurações e não aplique mudanças.
+```text
+Quero planejar a avaliação de uma API própria em laboratório.
+Primeiro confirme o escopo e as regras de parada.
 ```
 
-**🕸️ Avaliação de web e APIs**
-
-```
-Quero avaliar uma aplicação web ou API própria/em laboratório.
-- Alvo e ambiente: [local ou staging autorizado]
-- Objetivo: [autorização, sessões, validação ou exposição de dados]
-- Contas de teste: [descreva sem incluir senhas ou tokens]
-Confirme o escopo e use somente dados sintéticos.
+```text
+Organize um plano de estudos de 8 semanas para este Bootcamp da DIO.
+Meu nível é iniciante e tenho uma hora por dia disponível.
 ```
 
-**📱 Avaliação de segurança mobile**
+O agente pode orientar, revisar arquivos locais e executar verificações quando isso estiver dentro do escopo e for permitido pelo harness. Ele não testa sistemas externos, altera produção ou aplica contenção sem autorização explícita.
 
-```
-Quero revisar a segurança do meu aplicativo mobile.
-- Plataforma e build: [Android/iOS e versão de teste]
-- Ambiente: [emulador ou dispositivo dedicado]
-- Objetivo: [armazenamento, permissões ou comunicação com API]
-Use dados fictícios e confirme comigo antes de executar o app ou comandos.
-```
+## Limites técnicos
 
-**🟣 Emulação Purple Team**
+- nenhuma ação ativa é presumida ou realizada sem escopo e autorização;
+- testes são preferencialmente locais, reversíveis e de menor impacto;
+- dados sensíveis não devem ser enviados ou incluídos em evidências;
+- achados não confirmados são apresentados como hipóteses;
+- resultados de ferramentas não são tratados como garantia de segurança;
+- respostas técnicas não substituem aprovação do responsável ou requisitos legais e institucionais.
 
-```
-Quero planejar um exercício Purple Team seguro.
-- Objetivo defensivo: [detecção ou fluxo de triagem a validar]
-- Ambiente e responsável: [laboratório/ambiente autorizado e aprovador]
-- Preferência: [tabletop ou evento sintético]
-Defina escopo e critérios de parada; não use malware nem oculte o exercício do SOC.
-```
+## Estrutura resumida
 
-**🗄️ Segurança de bancos de dados**
-
-```
-Quero revisar a segurança de um banco de dados meu/autorizado.
-- Engine e ambiente: [ex: PostgreSQL em staging]
-- Objetivo: [acesso, proteção de dados, backup, auditoria ou configuração]
-- Escopo e fontes: [configuração sanitizada ou acesso de leitura aprovado]
-Não exiba registros nem credenciais; peça aprovação antes de comandos ou alterações.
-```
-
----
-
-## 🔄 Mantenha o GuardAI atualizado
-
-O GuardAI evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
-
----
-
-## 🗂️ Estrutura do repositório
-
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
+```text
+GuardAI-DIO/
+├── AGENTS.md
+├── CLAUDE.md
+├── README.md
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
+│   ├── persona.md
 │   └── knowledge/
-│       ├── dio/
-│       ├── offensive-security/
-│       │   ├── methodology/
-│       │   ├── web/
-│       │   ├── mobile/
-│       │   └── vulnerability/
-│       ├── defensive-security/
-│       │   ├── soc/
-│       │   ├── detection-engineering/
-│       │   ├── incident-response/
-│       │   └── purple-team/
-│       ├── security-research/
-│       │   ├── reverse-engineering/
-│       │   ├── osint/
-│       │   └── forensics/
-│       ├── infrastructure-security/
-│       │   ├── cloud/
-│       │   ├── network/
-│       │   │   └── wireless/
-│       │   └── database/
-│       └── fundamentals/
-│           ├── threat-modeling/
-│           ├── cryptography/
-│           └── security-principles/
 ├── skills/
-│   ├── README.md
-│   ├── offensive-security/
-│   │   ├── pentest-mentorship/
-│   │   ├── vulnerability-analysis/
-│   │   ├── web-api-pentest/
-│   │   └── mobile-app-pentest/
 │   ├── defensive-security/
-│   │   ├── soc-analysis/
-│   │   ├── incident-response/
-│   │   └── purple-team-emulation/
-│   ├── security-research/
-│   │   ├── reverse-engineering/
-│   │   ├── osint/
-│   │   └── digital-forensics/
 │   ├── infrastructure-security/
-│   │   ├── cloud-security-assessment/
-│   │   ├── network-infrastructure-assessment/
-│   │   ├── wireless-security-assessment/
-│   │   └── database-security-assessment/
+│   ├── learning/
+│   ├── offensive-security/
 │   ├── security-fundamentals/
-│   │   └── threat-modeling/
-│   └── learning/
-│       ├── ai-builder-path/
-│       ├── explain-concept/
-│       ├── portfolio-review/
-│       ├── study-plan/
-│       ├── unblock-challenge/
-│       └── web-search/
+│   └── security-research/
 └── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
 ```
 
----
+## Atualização
 
-## 🤝 Contribua
+Para atualizar uma cópia obtida com Git:
 
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
+```bash
+git pull
+```
 
----
+Uma cópia obtida como ZIP deve ser substituída por uma nova versão do repositório.
 
-## 💬 Sobre este projeto
+## Contribuição
 
-O GuardAI combina mentoria de cibersegurança com as experiências de aprendizagem da DIO. A ideia é ajudar você a compreender riscos, praticar com responsabilidade e seguir aprendendo com autonomia.
-
-Bons estudos, e vem com a gente. 🚀
+Novas skills devem seguir o formato existente em `skills/`. O processo técnico está documentado em [skills/README.md](skills/README.md).
